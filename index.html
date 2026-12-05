@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicacions web</title>
+<style>
+  :root { --bg:#f1f3f6; --ink:#1c2430; --muted:#5b6676; --focus:#2d7dd2; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141a22; --ink:#eef1f5; --muted:#9aa5b5; } }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; flex-direction:column; background:var(--bg); color:var(--ink);
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { flex:1; width:100%; max-width:860px; margin:0 auto; padding:56px 20px 24px; }
+  h1 { font-size:clamp(1.8rem, 5vw, 2.6rem); margin:0 0 8px; letter-spacing:-0.02em; }
+  p.sub { margin:0 0 40px; color:var(--muted); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(130px, 1fr)); gap:28px 20px; }
+  a.app { display:flex; flex-direction:column; align-items:center; gap:12px; text-decoration:none; color:inherit;
+          text-align:center; font-weight:600; font-size:.95rem; line-height:1.25; border-radius:20px; padding:6px; }
+  a.app img { width:100%; max-width:120px; height:auto; border-radius:26px; transition:transform .15s ease; }
+  a.app:hover img { transform:scale(1.06); }
+  a.app:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+  footer { text-align:center; padding:24px 20px 32px; color:var(--muted); font-size:.85rem; }
+  @media (prefers-reduced-motion: reduce) { a.app img { transition:none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Aplicacions web</h1>
+  <p class="sub">Tria una aplicació.</p>
+  <nav class="grid" id="grid" aria-label="Aplicacions"></nav>
+</main>
+<footer>Autoria: Albert Saragossa Alòs</footer>
+
+<script>
+    // Per afegir una app: copia una línia amb el nom, la icona (carpeta icons/) i l'adreça de GitHub Pages.
+  const apps = [
+    { nom: "Relleu 3D", icona: "icons/relleu-3d.svg", url: "https://albertsaragossa.github.io/mapa3d" },
+    { nom: "Calendari de partits", icona: "icons/calendari-partits.svg", url: "https://albertsaragossa.github.io/partits" },
+    { nom: "Astrofotografia", icona: "icons/astrofotografia.svg", url: "https://albertsaragossa.github.io/astrofoto" },
+    { nom: "Joc de futbol", icona: "icons/joc-futbol.svg", url: "https://albertsaragossa.github.io/futboltotal" },
+    { nom: "Pelis en família", icona: "icons/pelis-familia.svg", url: "https://albertsaragossa.github.io/pelisenfamilia" },
+    { nom: "Runtext", icona: "icons/runtext.svg", url: "https://albertsaragossa.github.io/runtext" },
+    { nom: "Cronos", icona: "icons/cronos.svg", url: "https://albertsaragossa.github.io/cronos" }
+  ];
+
+  const grid = document.getElementById("grid");
+  apps.forEach(a => {
+    const link = document.createElement("a");
+    link.className = "app";
+    link.href = a.url;
+    const img = document.createElement("img");
+    img.src = a.icona;
+    img.alt = "";
+    const span = document.createElement("span");
+    span.textContent = a.nom;
+    link.append(img, span);
+    grid.appendChild(link);
+  });
+</script>
+</body>
+</html>
